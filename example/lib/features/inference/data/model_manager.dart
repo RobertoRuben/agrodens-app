@@ -7,7 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:ultralytics_yolo/utils/map_converter.dart';
 import 'package:ultralytics_yolo/config/channel_config.dart';
-import '../models/models.dart';
+import 'package:ultralytics_yolo_example/shared/models/models.dart';
 
 /// Manages YOLO model loading, downloading, and caching.
 ///

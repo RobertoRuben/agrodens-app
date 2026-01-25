@@ -1,8 +1,8 @@
 // Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
 
 import 'package:flutter/material.dart';
-import '../../core/core.dart';
-import '../../models/models.dart';
+import 'package:ultralytics_yolo_example/core/core.dart';
+import 'package:ultralytics_yolo_example/shared/models/models.dart';
 
 /// Configuration card for model selection and threshold settings
 ///

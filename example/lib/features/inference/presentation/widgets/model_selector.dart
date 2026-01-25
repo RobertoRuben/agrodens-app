@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../models/models.dart';
+import 'package:ultralytics_yolo_example/shared/models/models.dart';
 
 /// A widget for selecting different YOLO model precisions
 class ModelSelector extends StatelessWidget {

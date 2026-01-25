@@ -1,10 +1,10 @@
 // Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
 
 import 'package:flutter/material.dart';
-import '../../core/core.dart';
-import '../../models/models.dart';
-import '../widgets/model_config_card.dart';
-import 'camera_inference_screen.dart';
+import 'package:ultralytics_yolo_example/core/core.dart';
+import 'package:ultralytics_yolo_example/shared/models/models.dart';
+import 'package:ultralytics_yolo_example/features/inference/presentation/widgets/model_config_card.dart';
+import 'package:ultralytics_yolo_example/features/inference/presentation/screens/camera_inference_screen.dart';
 
 /// Home screen with model configuration before starting detection
 class HomeScreen extends StatefulWidget {
@@ -23,18 +23,18 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: const CustomAppBar(
-        title: 'Contador de Plantines',
-        subtitle: 'Powered by YOLO',
+        title: 'Agrodens',
+        subtitle: 'Inteligencia Agrícola',
         showBackButton: false,
       ),
       body: Column(
         children: [
           // Hero Header
           const HeroHeader(
-            title: '🌱 Plantines',
-            subtitle: 'Detección y conteo automático',
-            icon: Icons.eco,
-            height: 160,
+            title: 'Agrodens',
+            subtitle: 'Conteo preciso de plantines\nen tiempo real',
+            imageAsset: 'assets/applogo.png',
+            height: 220,
           ),
 
           // Content

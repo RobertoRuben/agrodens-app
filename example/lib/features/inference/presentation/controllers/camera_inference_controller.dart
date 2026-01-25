@@ -3,9 +3,9 @@ import 'package:ultralytics_yolo/models/yolo_result.dart';
 import 'package:ultralytics_yolo/widgets/yolo_controller.dart';
 import 'package:ultralytics_yolo/utils/error_handler.dart';
 import 'package:ultralytics_yolo/yolo_view.dart';
-import '../../models/models.dart';
-import '../../services/model_manager.dart';
-import '../../services/roi_counter.dart';
+import 'package:ultralytics_yolo_example/shared/models/models.dart';
+import 'package:ultralytics_yolo_example/features/inference/data/model_manager.dart';
+import 'package:ultralytics_yolo_example/features/inference/domain/roi_counter.dart';
 
 class CameraInferenceController extends ChangeNotifier {
   CameraInferenceController({
@@ -18,10 +18,10 @@ class CameraInferenceController extends ChangeNotifier {
     if (initialConfidence != null) {
       _confidenceThreshold = initialConfidence;
     }
-    
+
     _isFrontCamera = false;
     _lensFacing = LensFacing.back;
-    
+
     _modelManager = ModelManager(
       onDownloadProgress: (progress) {
         _downloadProgress = progress;
@@ -40,10 +40,10 @@ class CameraInferenceController extends ChangeNotifier {
   DateTime _lastFpsUpdate = DateTime.now();
 
   final ROICounter _roiCounter = ROICounter(
-    linePosition: 0.45,         
-    gridCols: 12,              
-    cooldownFrames: 12,         
-    lineTolerance: 0.06,        
+    linePosition: 0.45,
+    gridCols: 12,
+    cooldownFrames: 12,
+    lineTolerance: 0.06,
   );
 
   double _confidenceThreshold = 0.5;
@@ -56,10 +56,10 @@ class CameraInferenceController extends ChangeNotifier {
   String? _modelPath;
   String _loadingMessage = '';
   double _downloadProgress = 0.0;
-  bool _isFirstModelLoad = true; 
+  bool _isFirstModelLoad = true;
 
   double _currentZoomLevel = 1.0;
-  LensFacing _lensFacing = LensFacing.back; 
+  LensFacing _lensFacing = LensFacing.back;
   bool _isFrontCamera = false;
 
   final _yoloController = YOLOViewController();
@@ -83,7 +83,7 @@ class CameraInferenceController extends ChangeNotifier {
   bool get isFrontCamera => _isFrontCamera;
   LensFacing get lensFacing => _lensFacing;
   YOLOViewController get yoloController => _yoloController;
-  
+
   int get roiCount => _roiCounter.totalCount;
   double get roiTopPercent => _roiCounter.roiTopPercent;
   double get roiBottomPercent => _roiCounter.roiBottomPercent;
@@ -111,14 +111,18 @@ class CameraInferenceController extends ChangeNotifier {
     }
 
     if (results.isNotEmpty) {
-      final boxMaps = results.map((result) => {
-        'x': result.normalizedBox.left,
-        'y': result.normalizedBox.top,
-        'w': result.normalizedBox.width,
-        'h': result.normalizedBox.height,
-        'label': result.className,
-      }).toList();
-      
+      final boxMaps = results
+          .map(
+            (result) => {
+              'x': result.normalizedBox.left,
+              'y': result.normalizedBox.top,
+              'w': result.normalizedBox.width,
+              'h': result.normalizedBox.height,
+              'label': result.className,
+            },
+          )
+          .toList();
+
       _roiCounter.processDetections(boxMaps);
     }
 
@@ -230,7 +234,7 @@ class CameraInferenceController extends ChangeNotifier {
     if (!_isModelLoading && model != _selectedModel) {
       final previousModel = _selectedModel;
       _selectedModel = model;
-      
+
       if (_modelPath != null && !_isFirstModelLoad) {
         _switchModelHotSwap(previousModel);
       } else {
@@ -306,7 +310,7 @@ class CameraInferenceController extends ChangeNotifier {
 
       _modelPath = modelPath;
       _isModelLoading = false;
-      _isFirstModelLoad = false;  // Mark that first model is loaded
+      _isFirstModelLoad = false; // Mark that first model is loaded
       _loadingMessage = '';
       _downloadProgress = 0.0;
       notifyListeners();

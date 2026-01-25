@@ -1,7 +1,7 @@
 // Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
 
 import 'package:flutter/material.dart';
-import '../../core/core.dart';
+import 'package:ultralytics_yolo_example/core/core.dart';
 
 /// Widget that displays a counting line overlay with stats
 ///

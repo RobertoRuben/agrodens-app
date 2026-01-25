@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../theme/app_colors.dart';
+import 'package:ultralytics_yolo_example/core/theme/app_colors.dart';
 
 class AppContent extends StatelessWidget {
   const AppContent({
@@ -13,16 +13,16 @@ class AppContent extends StatelessWidget {
 
   /// The content to display
   final Widget child;
-  
+
   /// Custom padding (defaults to horizontal 16)
   final EdgeInsetsGeometry? padding;
-  
+
   /// Background color
   final Color? backgroundColor;
-  
+
   /// Whether the content should be scrollable
   final bool scrollable;
-  
+
   /// Whether to wrap in SafeArea
   final bool safeArea;
 
@@ -41,10 +41,7 @@ class AppContent extends StatelessWidget {
     }
 
     if (safeArea) {
-      content = SafeArea(
-        top: false,
-        child: content,
-      );
+      content = SafeArea(top: false, child: content);
     }
 
     return Container(

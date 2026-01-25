@@ -7,8 +7,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:ultralytics_yolo/yolo.dart';
 import 'package:ultralytics_yolo/utils/map_converter.dart';
 import 'package:ultralytics_yolo/utils/error_handler.dart';
-import '../../services/model_manager.dart';
-import '../../models/models.dart';
+import 'package:ultralytics_yolo_example/features/inference/data/model_manager.dart';
+import 'package:ultralytics_yolo_example/shared/models/models.dart';
 
 /// A screen that demonstrates YOLO inference on a single image.
 ///

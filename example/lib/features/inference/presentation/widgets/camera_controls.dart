@@ -1,8 +1,8 @@
 // Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
 
 import 'package:flutter/material.dart';
-import '../../models/models.dart';
-import 'control_button.dart';
+import 'package:ultralytics_yolo_example/shared/models/models.dart';
+import 'package:ultralytics_yolo_example/shared/widgets/control_button.dart';
 
 /// A widget containing camera control buttons
 class CameraControls extends StatelessWidget {

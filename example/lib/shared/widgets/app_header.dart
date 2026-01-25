@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../theme/app_colors.dart';
+import 'package:ultralytics_yolo_example/core/theme/app_colors.dart';
 
 class AppHeader extends StatelessWidget {
   const AppHeader({
@@ -200,12 +200,14 @@ class HeroHeader extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.icon,
-    this.height = 180,
+    this.imageAsset,
+    this.height = 200,
   });
 
   final String title;
   final String? subtitle;
   final IconData? icon;
+  final String? imageAsset;
   final double height;
 
   @override
@@ -216,16 +218,38 @@ class HeroHeader extends StatelessWidget {
       decoration: const BoxDecoration(
         gradient: AppColors.primaryGradient,
         borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(24),
-          bottomRight: Radius.circular(24),
+          bottomLeft: Radius.circular(32),
+          bottomRight: Radius.circular(32),
         ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black26,
+            blurRadius: 10,
+            offset: Offset(0, 4),
+          ),
+        ],
       ),
       child: SafeArea(
         child: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              if (icon != null) ...[
+              if (imageAsset != null) ...[
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.15),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Image.asset(
+                    imageAsset!,
+                    height: 64,
+                    width: 64,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+                const SizedBox(height: 16),
+              ] else if (icon != null) ...[
                 Icon(
                   icon,
                   size: 48,
@@ -235,19 +259,26 @@ class HeroHeader extends StatelessWidget {
               ],
               Text(
                 title,
+                textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 24,
+                  fontSize: 28,
                   fontWeight: FontWeight.bold,
                   color: AppColors.textOnPrimary,
+                  letterSpacing: -0.5,
                 ),
               ),
               if (subtitle != null) ...[
-                const SizedBox(height: 4),
-                Text(
-                  subtitle!,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: AppColors.textOnPrimary.withValues(alpha: 0.8),
+                const SizedBox(height: 8),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Text(
+                    subtitle!,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 15,
+                      color: AppColors.textOnPrimary.withValues(alpha: 0.9),
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ),
               ],
