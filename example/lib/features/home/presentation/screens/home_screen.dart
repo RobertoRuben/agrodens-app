@@ -31,10 +31,10 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           // Hero Header
           const HeroHeader(
-            title: 'Agrodens',
-            subtitle: 'Conteo preciso de plantines\nen tiempo real',
-            imageAsset: 'assets/applogo.png',
-            height: 220,
+            title: 'Conteo de Plantines',
+            subtitle: 'Detección automática e\ninteligente en tiempo real',
+            icon: Icons.forest_rounded,
+            height: 200,
           ),
 
           // Content
